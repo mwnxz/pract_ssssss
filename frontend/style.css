@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f9f6f2;
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 30px 0;
+    border-bottom: 2px solid #e8d5c4;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #c9a17b;
+    font-size: 36px;
+}
+
+header p {
+    color: #8c7a6b;
+    margin-top: 8px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #8c7a6b;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+    color: #c9a17b;
+    border-bottom-color: #c9a17b;
+}
+
+.tab {
+    display: none;
+}
+
+.tab.active {
+    display: block;
+}
+
+h2 {
+    color: #c9a17b;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f5ede5;
+    color: #8c7a6b;
+    font-weight: normal;
+}
+
+.price {
+    color: #c9a17b;
+    font-weight: bold;
+}
+
+.master-card, .appointment-item {
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.master-card h3 {
+    color: #c9a17b;
+    margin-bottom: 8px;
+}
+
+.appointment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.appointment-info {
+    font-size: 14px;
+}
+
+.status-cancelled {
+    color: #d9534f;
+}
+
+.btn-cancel {
+    background: none;
+    border: 1px solid #d9534f;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #d9534f;
+}
+
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+form input, form select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+form button {
+    background: #c9a17b;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+form button:hover {
+    background: #b58a62;
+}

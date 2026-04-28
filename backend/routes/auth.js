@@ -5,9 +5,8 @@ const pool = require('../db');
 // Регистрация
 router.post('/register', async (req, res) => {
     try {
-        const { full_name, email, login, password, role } = req.body;
+        const { full_name, email, login, password, phone, role } = req.body;
 
-        // Проверяем, существует ли уже пользователь с таким login или email
         const checkUser = await pool.query(
             'SELECT id FROM users WHERE login = $1 OR email = $2',
             [login, email]
@@ -17,12 +16,11 @@ router.post('/register', async (req, res) => {
             return res.status(400).json({ error: 'Пользователь с таким логином или email уже существует' });
         }
 
-        // Добавляем нового пользователя
         const result = await pool.query(
-            `INSERT INTO users (full_name, email, login, password, role) 
-             VALUES ($1, $2, $3, $4, $5) 
-             RETURNING id, full_name, email, login, role`,
-            [full_name, email, login, password, role || 'client']
+            `INSERT INTO users (full_name, email, login, password, phone, role) 
+             VALUES ($1, $2, $3, $4, $5, $6) 
+             RETURNING id, full_name, email, login, phone, role`,
+            [full_name, email, login, password, phone, role || 'client']
         );
 
         res.json({ 
@@ -35,14 +33,13 @@ router.post('/register', async (req, res) => {
     }
 });
 
-// Авторизация
+// Вход
 router.post('/login', async (req, res) => {
     try {
         const { login, password } = req.body;
 
-        // Ищем пользователя по логину и паролю
         const result = await pool.query(
-            `SELECT id, full_name, email, login, role 
+            `SELECT id, full_name, email, login, phone, role 
              FROM users 
              WHERE login = $1 AND password = $2`,
             [login, password]
@@ -61,6 +58,7 @@ router.post('/login', async (req, res) => {
                 full_name: user.full_name,
                 email: user.email,
                 login: user.login,
+                phone: user.phone,
                 role: user.role
             }
         });
