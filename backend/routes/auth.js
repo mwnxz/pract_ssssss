@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../db');
 
-// Регистрация
 router.post('/register', async (req, res) => {
     try {
         const { full_name, email, login, password, phone, role } = req.body;
@@ -33,7 +32,6 @@ router.post('/register', async (req, res) => {
     }
 });
 
-// Вход
 router.post('/login', async (req, res) => {
     try {
         const { login, password } = req.body;
