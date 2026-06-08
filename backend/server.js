@@ -3,8 +3,8 @@ const cors = require('cors');
 const path = require('path');
 require('dotenv').config();
 
-const authRoutes = require('./routes/auth');  // Этот файл существует
-const apiRoutes = require('./routes/lessons'); // Переименуйте или создайте
+const authRoutes = require('./routes/auth');
+const apiRoutes = require('./routes/lessons');
 
 const app = express();
 
@@ -13,7 +13,7 @@ app.use(express.json());
 app.use(express.static('../frontend'));
 
 app.use('/api/auth', authRoutes);
-app.use('/api', apiRoutes); // Изменено с lessonsRoutes на apiRoutes
+app.use('/api', apiRoutes);
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend', 'index.html'));
